@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DiliCart.Core — Admin Control Center</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config={
+  theme:{
+    extend:{
+      fontFamily:{
+        sans:['Plus Jakarta Sans','sans-serif']
+      }
+    }
+  }
+};
+
+window.DC_API_BASE='http://localhost:5000/api';
+</script>
+
+<script src="js/auth.js"></script>
+
+<style>
+body{font-family:'Plus Jakarta Sans',sans-serif}
+.sidebar-item{display:flex;align-items:center;gap:.75rem;padding:.625rem .75rem;border-radius:.75rem;font-size:.875rem;font-weight:500;color:rgba(167,243,208,.7);cursor:pointer;transition:.2s}
+.sidebar-item:hover{background:rgba(255,255,255,.1);color:#fff}
+.sidebar-item.active{background:rgba(255,255,255,.2);color:#fff}
+.card{background:#fff;border:1px solid #f1f5f9;border-radius:1rem;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.section{display:none}
+.section.active{display:block}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+</style>
+</head>
+
+<body class="h-screen flex bg-slate-50 overflow-hidden">
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="w-64 bg-emerald-900 flex flex-col flex-shrink-0 h-full">
+
+<div class="h-16 flex items-center gap-3 px-4 border-b border-emerald-800">
+<div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white font-bold">
+🛒
+</div>
+<div>
+<div class="text-white font-bold text-sm">DILICART.CORE</div>
+<div class="text-emerald-400 text-[10px] font-semibold tracking-widest uppercase">
+Admin Control Center
+</div>
+</div>
+</div>
+
+<nav class="flex-1 overflow-y-auto py-3 px-2">
+
+<div class="text-emerald-600 text-[10px] font-bold uppercase tracking-widest px-3 mb-1">Main</div>
+
+<div class="sidebar-item active" data-section="dashboard">📊 Dashboard</div>
+
+<div class="text-emerald-600 text-[10px] font-bold uppercase tracking-widest px-3 mt-4 mb-1">Team</div>
+
+<div class="sidebar-item" data-section="employees">👥 Employees</div>
+<div class="sidebar-item" data-section="add-employee">➕ Add Employee</div>
+<div class="sidebar-item" data-section="activity">📈 Employee Activity</div>
+
+<div class="text-emerald-600 text-[10px] font-bold uppercase tracking-widest px-3 mt-4 mb-1">Commerce</div>
+
+<div class="sidebar-item" data-section="products">📦 Products</div>
+<div class="sidebar-item" data-section="orders">🛒 Orders</div>
+<div class="sidebar-item" data-section="transactions">💳 Transactions</div>
+<div class="sidebar-item" data-section="revenue">📈 Revenue</div>
+
+<div class="text-emerald-600 text-[10px] font-bold uppercase tracking-widest px-3 mt-4 mb-1">System</div>
+
+<div class="sidebar-item" data-section="settings">⚙️ Settings</div>
+
+</nav>
+
+<div class="p-3 border-t border-emerald-800">
+
+<div class="flex items-center gap-3 px-3 py-2 mb-1">
+<div id="admin-avatar" class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white text-xs font-bold">
+AD
+</div>
+
+<div class="min-w-0">
+<div id="admin-name" class="text-white text-xs font-semibold truncate">Admin</div>
+<div class="text-emerald-400 text-[10px]">Administrator</div>
+</div>
+</div>
+
+<button id="logout-btn"
+class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-emerald-200/70 hover:bg-white/10 hover:text-white text-sm">
+🚪 Logout
+</button>
+
+</div>
+</aside>
+
+
+<!-- MAIN -->
+<div class="flex-1 flex flex-col overflow-hidden">
+
+<header class="h-16 bg-white border-b border-slate-100 flex items-center justify-between px-6 flex-shrink-0">
+
+<div>
+<h1 id="page-title" class="font-semibold text-slate-900 text-sm">Dashboard</h1>
+<div class="text-xs text-slate-400">DiliCart Admin</div>
+</div>
+
+<div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-lg">
+<div class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
+<span class="text-xs text-emerald-700 font-semibold">API Connected</span>
+</div>
+
+</header>
+
+
+<main class="flex-1 overflow-y-auto p-6">
+
+<!-- DASHBOARD -->
+<div id="section-dashboard" class="section active space-y-6">
+
+<div id="stats-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4"></div>
+
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+<div class="card p-5">
+<h3 class="font-semibold text-slate-900 mb-1">Revenue Overview</h3>
+<p class="text-xs text-slate-400 mb-4">Monthly revenue</p>
+<canvas id="revenue-chart" height="100"></canvas>
+</div>
+
+<div class="card p-5">
+<h3 class="font-semibold text-slate-900 mb-1">Recent Activity</h3>
+<div id="recent-activity" class="divide-y divide-slate-50 mt-3"></div>
+</div>
+
+</div>
+</div>
+
+
+<!-- EMPLOYEES -->
+<div id="section-employees" class="section space-y-5">
+
+<div class="flex items-center justify-between">
+
+<div>
+<h2 class="text-xl font-bold text-slate-900">Employees</h2>
+<p class="text-sm text-slate-500 mt-0.5" id="emp-count"></p>
+</div>
+
+<button onclick="showSection('add-employee')"
+class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl">
++ Add Employee
+</button>
+
+</div>
+
+<div class="flex gap-3">
+
+<input id="emp-search"
+type="text"
+placeholder="Search employees..."
+oninput="filterEmployees()"
+class="flex-1 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm">
+
+<select id="emp-filter"
+onchange="filterEmployees()"
+class="px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-sm">
+
+<option value="all">All Status</option>
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+
+</select>
+
+</div>
+
+<div class="card overflow-hidden">
+
+<div class="overflow-x-auto">
+
+<table class="w-full text-sm">
+
+<thead>
+<tr class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
+<th class="px-5 py-3.5 text-left">Employee</th>
+<th class="px-4 py-3.5 text-left">ID</th>
+<th class="px-4 py-3.5 text-left">Department</th>
+<th class="px-4 py-3.5 text-left">Status</th>
+<th class="px-4 py-3.5 text-left">Last Login</th>
+<th class="px-4 py-3.5 text-right">Actions</th>
+</tr>
+</thead>
+
+<tbody id="employees-tbody" class="divide-y divide-slate-50"></tbody>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+
+<!-- ADD EMPLOYEE -->
+<div id="section-add-employee" class="section max-w-2xl">
+
+<div class="mb-6">
+<h2 class="text-xl font-bold text-slate-900">Add New Employee</h2>
+<p class="text-sm text-slate-500">Create a new employee account</p>
+</div>
+
+<div id="add-success" class="hidden mb-4 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+<span id="add-success-msg" class="text-emerald-700 text-sm font-medium"></span>
+</div>
+
+<div id="add-error" class="hidden mb-4 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+<span id="add-error-msg" class="text-red-600 text-sm"></span>
+</div>
+
+<form id="add-employee-form" class="card p-6 space-y-4">
+
+<div class="grid grid-cols-2 gap-4">
+
+<div class="col-span-2">
+<label class="text-xs font-semibold">Full Name *</label>
+<input name="name" required class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Employee ID *</label>
+<input name="employeeId" required class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Joining Date</label>
+<input type="date" name="joiningDate" class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Email *</label>
+<input type="email" name="email" required class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Phone</label>
+<input name="phone" class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Department</label>
+<select name="department" class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+<option value="">Select</option>
+<option>Operations</option>
+<option>Sales</option>
+<option>Marketing</option>
+<option>IT</option>
+<option>Finance</option>
+<option>Logistics</option>
+<option>Customer Service</option>
+<option>HR</option>
+</select>
+</div>
+
+<div>
+<label class="text-xs font-semibold">Position</label>
+<input name="position" class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Password *</label>
+<input type="password" name="password" required class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Status</label>
+<select name="status" class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+</div>
+
+</div>
+
+<div class="flex gap-3">
+<button type="submit" class="flex-1 bg-emerald-600 text-white font-semibold py-2.5 rounded-xl">
+Create Employee
+</button>
+
+<button type="button" onclick="showSection('employees')" class="flex-1 bg-slate-100 py-2.5 rounded-xl">
+Cancel
+</button>
+</div>
+
+</form>
+</div>
+
+
+<!-- ACTIVITY -->
+<div id="section-activity" class="section space-y-5">
+
+<h2 class="text-xl font-bold">Employee Activity</h2>
+
+<div class="card overflow-hidden">
+
+<table class="w-full text-sm">
+
+<thead>
+<tr class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
+<th class="px-5 py-3.5 text-left">Employee</th>
+<th class="px-4 py-3.5 text-left">Action</th>
+<th class="px-4 py-3.5 text-left">Details</th>
+<th class="px-4 py-3.5 text-left">Timestamp</th>
+</tr>
+</thead>
+
+<tbody id="activity-tbody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- PRODUCTS -->
+<div id="section-products" class="section space-y-5">
+
+<div>
+<h2 class="text-xl font-bold">Products</h2>
+<p class="text-sm text-slate-500">Live data from DiliCart API</p>
+</div>
+
+<div class="card overflow-hidden">
+<div id="products-container" class="p-6 text-center text-slate-400">
+Loading products...
+</div>
+</div>
+
+</div>
+
+
+<!-- ORDERS -->
+<div id="section-orders" class="section space-y-5">
+
+<div class="flex items-center justify-between">
+
+<div>
+<h2 class="text-xl font-bold">Orders</h2>
+<p class="text-sm text-slate-500">Live orders from MongoDB</p>
+</div>
+
+<button onclick="loadOrders()"
+class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-semibold">
+↻ Refresh
+</button>
+
+</div>
+
+<div class="card overflow-hidden">
+
+<div id="orders-container" class="p-6 text-center text-slate-400">
+Loading orders...
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TRANSACTIONS -->
+<div id="section-transactions" class="section space-y-5">
+
+<h2 class="text-xl font-bold">Transactions</h2>
+
+<div class="card overflow-hidden">
+<div id="transactions-container" class="p-6 text-center text-slate-400">
+Loading...
+</div>
+</div>
+
+</div>
+
+
+<!-- REVENUE -->
+<div id="section-revenue" class="section space-y-6">
+
+<h2 class="text-xl font-bold">Revenue Analytics</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+<div class="card p-5">
+<h3 class="font-semibold mb-4">Monthly Revenue</h3>
+<canvas id="rev-area-chart"></canvas>
+</div>
+
+<div class="card p-5">
+<h3 class="font-semibold mb-4">Order Volume</h3>
+<canvas id="rev-bar-chart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SETTINGS -->
+<div id="section-settings" class="section max-w-xl space-y-5">
+
+<h2 class="text-xl font-bold">Settings</h2>
+
+<div class="card p-6 space-y-4">
+
+<div>
+<label class="text-xs font-semibold">Full Name</label>
+<input id="settings-name" class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">Email</label>
+<input id="settings-email" class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg">
+</div>
+
+<div>
+<label class="text-xs font-semibold">API Base URL</label>
+<input value="http://localhost:5000/api" readonly class="w-full px-3 py-2.5 bg-slate-50 border rounded-lg font-mono">
+</div>
+
+</div>
+
+</div>
+
+</main>
+</div>
+
+
+<script>
+
+/* =========================================================
+   AUTH
+========================================================= */
+
+try{
+
+if(typeof Auth!=='undefined'){
+
+Auth.requireAdminRole();
+
+const user=Auth.getUser();
+
+if(user){
+
+document.getElementById('admin-name').textContent=user.name||'Admin';
+
+document.getElementById('admin-avatar').textContent=
+(user.name||'Admin')
+.split(' ')
+.map(n=>n[0])
+.slice(0,2)
+.join('')
+.toUpperCase();
+
+document.getElementById('settings-name').value=user.name||'';
+document.getElementById('settings-email').value=user.email||'';
+
+}
+
+document.getElementById('logout-btn')
+.addEventListener('click',()=>Auth.logout());
+
+}
+
+}catch(e){
+
+console.warn('Auth initialization:',e);
+
+}
+
+
+/* =========================================================
+   API HELPER
+========================================================= */
+
+const API_BASE=window.DC_API_BASE.replace(/\/$/,'');
+
+async function apiGet(endpoint){
+
+const response=await fetch(API_BASE+endpoint,{
+method:'GET',
+headers:{
+'Content-Type':'application/json'
+}
+});
+
+if(!response.ok){
+
+throw new Error(
+`API ${response.status}: ${response.statusText}`
+);
+
+}
+
+return await response.json();
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+const titles={
+dashboard:'Dashboard',
+employees:'Employees',
+'add-employee':'Add Employee',
+activity:'Employee Activity',
+products:'Products',
+orders:'Orders',
+transactions:'Transactions',
+revenue:'Revenue Analytics',
+settings:'Settings'
+};
+
+function showSection(id){
+
+document.querySelectorAll('.section')
+.forEach(s=>s.classList.remove('active'));
+
+document.querySelectorAll('.sidebar-item')
+.forEach(s=>s.classList.remove('active'));
+
+const section=document.getElementById('section-'+id);
+
+if(section)
+section.classList.add('active');
+
+const nav=document.querySelector(
+`[data-section="${id}"]`
+);
+
+if(nav)
+nav.classList.add('active');
+
+document.getElementById('page-title').textContent=
+titles[id]||id;
+
+if(id==='products')loadProducts();
+if(id==='orders')loadOrders();
+if(id==='transactions')loadTransactions();
+if(id==='activity')loadActivity();
+
+}
+
+document.querySelectorAll('.sidebar-item')
+.forEach(item=>{
+item.addEventListener(
+'click',
+()=>showSection(item.dataset.section)
+);
+});
+
+
+/* =========================================================
+   MOCK EMPLOYEES
+========================================================= */
+
+const MOCK_EMPLOYEES=[
+{
+id:'1',
+name:'Maria Santos',
+employeeId:'EMP001',
+email:'maria@dilicart.com',
+department:'Operations',
+position:'Operations Manager',
+status:'active',
+lastLogin:'Never'
+},
+{
+id:'2',
+name:'Juan dela Cruz',
+employeeId:'EMP002',
+email:'juan@dilicart.com',
+department:'Sales',
+position:'Sales Representative',
+status:'active',
+lastLogin:'Never'
+}
+];
+
+let allEmployees=[...MOCK_EMPLOYEES];
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+const REVENUE_DATA=[
+245,289,312,278,356,389,
+421,398,445,467,512,589
+];
+
+const MONTHS=[
+'Jan','Feb','Mar','Apr','May','Jun',
+'Jul','Aug','Sep','Oct','Nov','Dec'
+];
+
+async function loadDashboard(){
+
+let products=[];
+let orders=[];
+
+try{
+
+const data=await apiGet('/products');
+
+products=
+Array.isArray(data)
+?data
+:data?.products||
+data?.data||
+[];
+
+}catch(error){
+
+console.error('Products:',error);
+
+}
+
+
+try{
+
+const data=await apiGet('/orders');
+
+orders=
+Array.isArray(data)
+?data
+:data?.orders||
+data?.data||
+[];
+
+}catch(error){
+
+console.error('Orders:',error);
+
+}
+
+
+let employeeTotal=allEmployees.length;
+
+try{
+
+if(typeof Auth!=='undefined'){
+
+const r=await Auth.apiFetch(
+'/admin/dashboard/stats'
+);
+
+if(r.ok){
+
+const stats=r.data?.data;
+
+employeeTotal=
+stats?.employees?.total||
+employeeTotal;
+
+}
+
+}
+
+}catch{}
+
+
+const totalRev=
+REVENUE_DATA.reduce(
+(a,b)=>a+b,
+0
+);
+
+const stats=[
+{
+label:'Total Employees',
+value:employeeTotal,
+icon:'👥'
+},
+{
+label:'Active Employees',
+value:allEmployees.filter(
+e=>e.status==='active'
+).length,
+icon:'✅'
+},
+{
+label:'Inactive',
+value:allEmployees.filter(
+e=>e.status==='inactive'
+).length,
+icon:'⏸️'
+},
+{
+label:'Products',
+value:products.length,
+icon:'📦'
+},
+{
+label:'Orders',
+value:orders.length,
+icon:'🛒'
+},
+{
+label:'Annual Revenue',
+value:'₱'+totalRev+'K',
+icon:'💰'
+}
+];
+
+document.getElementById('stats-grid').innerHTML=
+stats.map(s=>`
+
+<div class="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
+
+<div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center mb-3 text-lg">
+${s.icon}
+</div>
+
+<div class="text-2xl font-bold text-slate-900">
+${s.value}
+</div>
+
+<div class="text-sm text-slate-500 mt-1">
+${s.label}
+</div>
+
+</div>
+
+`).join('');
+
+
+loadRevenueChart();
+
+}
+
+
+/* =========================================================
+   EMPLOYEES
+========================================================= */
+
+async function loadEmployees(){
+
+try{
+
+if(typeof Auth!=='undefined'){
+
+const r=await Auth.apiFetch(
+'/admin/employees'
+);
+
+if(r.ok){
+
+allEmployees=
+r.data?.data?.employees||
+r.data?.employees||
+allEmployees;
+
+}
+
+}
+
+}catch(error){
+
+console.warn('Employees API:',error);
+
+}
+
+renderEmployees(allEmployees);
+
+}
+
+
+function renderEmployees(list){
+
+document.getElementById('emp-count').textContent=
+`${list.length} total · ${
+list.filter(
+e=>e.status==='active'
+).length
+} active`;
+
+const init=name=>
+(name||'Employee')
+.split(' ')
+.map(x=>x[0])
+.slice(0,2)
+.join('')
+.toUpperCase();
+
+document.getElementById('employees-tbody').innerHTML=
+list.length===0
+
+?`
+<tr>
+<td colspan="6"
+class="py-12 text-center text-slate-400">
+No employees found
+</td>
+</tr>
+`
+
+:
+
+list.map(e=>`
+
+<tr class="hover:bg-slate-50">
+
+<td class="px-5 py-3.5">
+
+<div class="flex items-center gap-3">
+
+<div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 text-xs font-bold">
+${init(e.name)}
+</div>
+
+<div>
+<div class="font-medium text-slate-900">
+${e.name||'—'}
+</div>
+
+<div class="text-xs text-slate-400">
+${e.email||'—'}
+</div>
+</div>
+
+</div>
+
+</td>
+
+<td class="px-4 py-3.5 font-mono text-xs">
+${e.employeeId||'—'}
+</td>
+
+<td class="px-4 py-3.5">
+${e.department||'—'}
+</td>
+
+<td class="px-4 py-3.5">
+<span class="px-2.5 py-1 rounded-full text-xs
+${e.status==='active'
+?'bg-emerald-50 text-emerald-700'
+:'bg-slate-100 text-slate-500'}">
+${e.status||'unknown'}
+</span>
+</td>
+
+<td class="px-4 py-3.5 text-xs text-slate-400">
+${e.lastLogin||'Never'}
+</td>
+
+<td class="px-4 py-3.5 text-right">
+
+<button
+onclick="toggleStatus('${e.id||e._id}','${e.status==='active'?'inactive':'active'}')"
+class="px-2 py-1 text-xs rounded-lg bg-slate-100">
+${e.status==='active'?'Deactivate':'Activate'}
+</button>
+
+<button
+onclick="deleteEmployee('${e.id||e._id}','${e.name}')"
+class="px-2 py-1 text-xs rounded-lg bg-red-50 text-red-600">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+`).join('');
+
+}
+
+
+function filterEmployees(){
+
+const q=
+document.getElementById('emp-search')
+.value
+.toLowerCase();
+
+const f=
+document.getElementById('emp-filter')
+.value;
+
+renderEmployees(
+
+allEmployees.filter(e=>
+
+(f==='all'||e.status===f)&&
+
+(
+(e.name||'').toLowerCase().includes(q)||
+(e.employeeId||'').toLowerCase().includes(q)||
+(e.email||'').toLowerCase().includes(q)
+)
+
+)
+
+);
+
+}
+
+
+async function toggleStatus(id,newStatus){
+
+try{
+
+if(typeof Auth!=='undefined'){
+
+const r=await Auth.apiFetch(
+`/admin/employees/${id}/status`,
+{
+method:'PATCH',
+body:JSON.stringify({
+status:newStatus
+})
+}
+);
+
+if(r.ok){
+
+await loadEmployees();
+
+return;
+
+}
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
+async function deleteEmployee(id,name){
+
+if(!confirm(`Delete ${name}?`))
+return;
+
+try{
+
+const r=await Auth.apiFetch(
+`/admin/employees/${id}`,
+{
+method:'DELETE'
+}
+);
+
+if(r.ok)
+await loadEmployees();
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
+/* =========================================================
+   ADD EMPLOYEE
+========================================================= */
+
+document
+.getElementById('add-employee-form')
+.addEventListener(
+'submit',
+async e=>{
+
+e.preventDefault();
+
+const fd=new FormData(e.target);
+
+const payload=
+Object.fromEntries(fd.entries());
+
+try{
+
+const r=
+await Auth.apiFetch(
+'/admin/employees',
+{
+method:'POST',
+body:JSON.stringify(payload)
+}
+);
+
+if(r.ok){
+
+document.getElementById(
+'add-success-msg'
+).textContent=
+`${payload.name} created successfully`;
+
+document.getElementById(
+'add-success'
+).classList.remove('hidden');
+
+e.target.reset();
+
+await loadEmployees();
+
+}else{
+
+throw new Error(
+r.data?.message||
+'Failed to create employee'
+);
+
+}
+
+}catch(error){
+
+document.getElementById(
+'add-error-msg'
+).textContent=
+error.message;
+
+document.getElementById(
+'add-error'
+).classList.remove('hidden');
+
+}
+
+});
+
+
+/* =========================================================
+   PRODUCTS
+========================================================= */
+
+async function loadProducts(){
+
+const container=
+document.getElementById(
+'products-container'
+);
+
+container.innerHTML=
+'<p class="text-slate-400">Loading products...</p>';
+
+try{
+
+const d=await apiGet('/products');
+
+const list=
+Array.isArray(d)
+?d
+:d?.products||
+d?.data||
+[];
+
+if(!list.length){
+
+container.innerHTML=
+'<p class="text-slate-400 p-6">No products found</p>';
+
+return;
+
+}
+
+container.innerHTML=`
+
+<div class="overflow-x-auto">
+
+<table class="w-full text-sm">
+
+<thead>
+
+<tr class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
+
+<th class="px-5 py-3.5 text-left">Product</th>
+<th class="px-4 py-3.5 text-left">Category</th>
+<th class="px-4 py-3.5 text-left">Price</th>
+<th class="px-4 py-3.5 text-left">Stock</th>
+
+</tr>
+
+</thead>
+
+<tbody class="divide-y divide-slate-50">
+
+${list.map(p=>`
+
+<tr>
+
+<td class="px-5 py-3.5 font-medium">
+${p.name||p.title||'—'}
+</td>
+
+<td class="px-4 py-3.5">
+${p.category||'—'}
+</td>
+
+<td class="px-4 py-3.5 font-bold">
+₱${Number(
+p.price||p.amount||0
+).toLocaleString()}
+</td>
+
+<td class="px-4 py-3.5">
+${p.stock??p.quantity??'—'}
+</td>
+
+</tr>
+
+`).join('')}
+
+</tbody>
+
+</table>
+
+</div>
+`;
+
+}catch(error){
+
+console.error('Products error:',error);
+
+container.innerHTML=`
+
+<div class="p-6 text-center">
+
+<div class="text-red-500 font-semibold">
+Failed to load products
+</div>
+
+<div class="text-xs text-slate-400 mt-2">
+${error.message}
+</div>
+
+</div>
+
+`;
+
+}
+
+}
+
+
+/* =========================================================
+   ORDERS
+========================================================= */
+
+async function loadOrders() {
+    const container = document.getElementById('orders-container');
+
+    container.innerHTML = `
+        <p class="text-slate-400 p-6">Loading orders...</p>
+    `;
+
+    try {
+        console.log('API_BASE:', API_BASE);
+        console.log('Fetching orders:', API_BASE + '/orders');
+
+        const response = await apiGet('/orders');
+
+        console.log('FULL ORDERS RESPONSE:', response);
+
+        // Handle all common API response formats
+        let list = [];
+
+        if (Array.isArray(response)) {
+            list = response;
+
+        } else if (Array.isArray(response?.orders)) {
+            list = response.orders;
+
+        } else if (Array.isArray(response?.data)) {
+            list = response.data;
+
+        } else if (Array.isArray(response?.data?.orders)) {
+            list = response.data.orders;
+
+        } else if (Array.isArray(response?.data?.data)) {
+            list = response.data.data;
+
+        } else if (Array.isArray(response?.data?.data?.orders)) {
+            list = response.data.data.orders;
+        }
+
+        console.log('FINAL ORDERS ARRAY:', list);
+        console.log('TOTAL ORDERS:', list.length);
+
+        if (!list.length) {
+            container.innerHTML = `
+                <div class="p-8 text-center">
+                    <div class="text-slate-400 font-medium">
+                        No orders found
+                    </div>
+
+                    <div class="text-xs text-slate-400 mt-2">
+                        API connected successfully, but no orders were returned.
+                    </div>
+
+                    <div class="text-xs text-slate-400 mt-2">
+                        Check browser console for API response.
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm">
+
+                    <thead>
+                        <tr class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
+
+                            <th class="px-5 py-3.5 text-left">
+                                Order ID
+                            </th>
+
+                            <th class="px-4 py-3.5 text-left">
+                                Customer
+                            </th>
+
+                            <th class="px-4 py-3.5 text-left">
+                                Amount
+                            </th>
+
+                            <th class="px-4 py-3.5 text-left">
+                                Payment
+                            </th>
+
+                            <th class="px-4 py-3.5 text-left">
+                                Status
+                            </th>
+
+                            <th class="px-4 py-3.5 text-left">
+                                Date
+                            </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-slate-50">
+
+                        ${list.map((o, i) => {
+
+                            const orderId =
+                                o.orderNumber ||
+                                o.orderId ||
+                                o._id ||
+                                String(i + 1).padStart(4, '0');
+
+                            const customer =
+                                o.customerName ||
+                                o.customer?.name ||
+                                o.customer ||
+                                o.user?.name ||
+                                o.userName ||
+                                o.shippingAddress?.name ||
+                                o.userEmail ||
+                                'Customer';
+
+                            const email =
+                                o.customer?.email ||
+                                o.user?.email ||
+                                o.email ||
+                                o.userEmail ||
+                                '';
+
+                            const amount =
+                                o.totalAmount ??
+                                o.total ??
+                                o.grandTotal ??
+                                o.amount ??
+                                o.price ??
+                                0;
+
+                            const payment =
+                                o.paymentMethod ||
+                                o.payment?.method ||
+                                '—';
+
+                            const status =
+                                o.status ||
+                                o.orderStatus ||
+                                'Pending';
+
+                            const date =
+                                o.createdAt ||
+                                o.date ||
+                                o.orderDate ||
+                                null;
+
+                            const statusLower =
+                                String(status).toLowerCase();
+
+                            let statusClass =
+                                'bg-amber-50 text-amber-700';
+
+                            if (
+                                statusLower === 'delivered' ||
+                                statusLower === 'completed'
+                            ) {
+                                statusClass =
+                                    'bg-emerald-50 text-emerald-700';
+
+                            } else if (
+                                statusLower === 'cancelled' ||
+                                statusLower === 'canceled'
+                            ) {
+                                statusClass =
+                                    'bg-red-50 text-red-600';
+                            }
+
+                            return `
+                                <tr class="hover:bg-slate-50">
+
+                                    <td class="px-5 py-3.5 font-mono text-xs font-semibold">
+                                        #${orderId}
+                                    </td>
+
+                                    <td class="px-4 py-3.5">
+
+                                        <div class="font-medium text-slate-900">
+                                            ${customer}
+                                        </div>
+
+                                        ${
+                                            email
+                                            ? `
+                                                <div class="text-xs text-slate-400">
+                                                    ${email}
+                                                </div>
+                                            `
+                                            : ''
+                                        }
+
+                                    </td>
+
+                                    <td class="px-4 py-3.5 font-bold text-slate-900">
+                                        ₹${Number(amount).toLocaleString('en-IN')}
+                                    </td>
+
+                                    <td class="px-4 py-3.5 text-xs text-slate-600">
+                                        ${payment}
+                                    </td>
+
+                                    <td class="px-4 py-3.5">
+
+                                        <span class="px-2.5 py-1 rounded-full text-xs font-medium ${statusClass}">
+                                            ${status}
+                                        </span>
+
+                                    </td>
+
+                                    <td class="px-4 py-3.5 text-xs text-slate-400">
+
+                                        ${
+                                            date
+                                            ? new Date(date).toLocaleString('en-IN')
+                                            : '—'
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            `;
+
+                        }).join('')}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        `;
+
+    } catch (error) {
+
+        console.error('ORDERS API ERROR:', error);
+
+        container.innerHTML = `
+            <div class="p-8 text-center">
+
+                <div class="text-red-500 font-semibold">
+                    Failed to load orders
+                </div>
+
+                <div class="text-xs text-slate-400 mt-2">
+                    ${error.message || 'Unknown API error'}
+                </div>
+
+                <div class="text-xs text-slate-400 mt-2">
+                    API: ${API_BASE}/orders
+                </div>
+
+            </div>
+        `;
+    }
+}
+
+
+/* =========================================================
+   ACTIVITY
+========================================================= */
+
+async function loadActivity(){
+
+const tbody=
+document.getElementById(
+'activity-tbody'
+);
+
+tbody.innerHTML=`
+
+<tr>
+<td colspan="4"
+class="p-8 text-center text-slate-400">
+Loading activity...
+</td>
+</tr>
+
+`;
+
+try{
+
+const r=
+await Auth.apiFetch(
+'/admin/activity'
+);
+
+if(!r.ok)
+throw new Error('Failed');
+
+const acts=
+r.data?.data?.activities||
+[];
+
+if(!acts.length){
+
+tbody.innerHTML=`
+
+<tr>
+<td colspan="4"
+class="p-8 text-center text-slate-400">
+No activity found
+</td>
+</tr>
+
+`;
+
+return;
+
+}
+
+tbody.innerHTML=
+acts.map(a=>`
+
+<tr>
+
+<td class="px-5 py-3.5 font-medium">
+${a.employeeName||'—'}
+</td>
+
+<td class="px-4 py-3.5">
+${a.action||'—'}
+</td>
+
+<td class="px-4 py-3.5 text-xs">
+${a.details||'—'}
+</td>
+
+<td class="px-4 py-3.5 text-xs text-slate-400">
+${a.timestamp||
+new Date(
+a.createdAt||Date.now()
+).toLocaleString()}
+</td>
+
+</tr>
+
+`).join('');
+
+}catch(error){
+
+tbody.innerHTML=`
+
+<tr>
+<td colspan="4"
+class="p-8 text-center text-slate-400">
+Unable to load activity
+</td>
+</tr>
+
+`;
+
+}
+
+}
+
+
+/* =========================================================
+   TRANSACTIONS
+========================================================= */
+
+async function loadTransactions(){
+
+const container=
+document.getElementById(
+'transactions-container'
+);
+
+try{
+
+const r=
+await Auth.apiFetch(
+'/admin/transactions'
+);
+
+let list=[];
+
+if(r.ok){
+
+list=
+r.data?.data?.transactions||
+r.data?.transactions||
+[];
+
+}
+
+if(!list.length){
+
+container.innerHTML=
+'<p class="text-slate-400 p-6">No transactions found</p>';
+
+return;
+
+}
+
+container.innerHTML=`
+
+<div class="overflow-x-auto">
+
+<table class="w-full text-sm">
+
+<thead>
+
+<tr class="bg-slate-50 text-xs font-semibold text-slate-500 uppercase">
+
+<th class="px-5 py-3.5 text-left">Transaction</th>
+<th class="px-4 py-3.5 text-left">Customer</th>
+<th class="px-4 py-3.5 text-left">Amount</th>
+<th class="px-4 py-3.5 text-left">Method</th>
+<th class="px-4 py-3.5 text-left">Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+${list.map(t=>`
+
+<tr>
+
+<td class="px-5 py-3.5 font-mono text-xs">
+${t.transactionId||t._id||'—'}
+</td>
+
+<td class="px-4 py-3.5">
+${t.customer||t.customerName||'—'}
+</td>
+
+<td class="px-4 py-3.5 font-bold">
+₱${Number(t.amount||0).toLocaleString()}
+</td>
+
+<td class="px-4 py-3.5">
+${t.method||'—'}
+</td>
+
+<td class="px-4 py-3.5">
+${t.status||'—'}
+</td>
+
+</tr>
+
+`).join('')}
+
+</tbody>
+
+</table>
+
+</div>
+
+`;
+
+}catch(error){
+
+container.innerHTML=
+'<p class="text-slate-400 p-6">Failed to load transactions</p>';
+
+}
+
+}
+
+
+/* =========================================================
+   REVENUE CHARTS
+========================================================= */
+
+function loadRevenueChart(){
+
+const canvas=
+document.getElementById(
+'revenue-chart'
+);
+
+if(!canvas)return;
+
+new Chart(
+canvas.getContext('2d'),
+{
+type:'line',
+data:{
+labels:MONTHS,
+datasets:[{
+data:REVENUE_DATA,
+borderColor:'#059669',
+backgroundColor:'rgba(5,150,105,.1)',
+fill:true,
+tension:.4
+}]
+},
+options:{
+plugins:{
+legend:{
+display:false
+}
+}
+}
+}
+);
+
+}
+
+
+function loadRevenueCharts(){
+
+const area=
+document.getElementById(
+'rev-area-chart'
+);
+
+const bar=
+document.getElementById(
+'rev-bar-chart'
+);
+
+if(area){
+
+new Chart(
+area.getContext('2d'),
+{
+type:'line',
+data:{
+labels:MONTHS,
+datasets:[{
+label:'Revenue',
+data:REVENUE_DATA,
+borderColor:'#059669',
+backgroundColor:'rgba(5,150,105,.12)',
+fill:true
+}]
+},
+options:{
+plugins:{
+legend:{
+display:false
+}
+}
+}
+}
+);
+
+}
+
+if(bar){
+
+new Chart(
+bar.getContext('2d'),
+{
+type:'bar',
+data:{
+labels:MONTHS,
+datasets:[{
+label:'Orders',
+data:[
+412,487,523,468,
+601,655,709,670,
+748,785,862,990
+]
+}]
+},
+options:{
+plugins:{
+legend:{
+display:false
+}
+}
+}
+}
+);
+
+}
+
+}
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
+loadDashboard();
+loadEmployees();
+
+setTimeout(
+loadRevenueCharts,
+300
+);
+
+</script>
+
+</body>
+</html>

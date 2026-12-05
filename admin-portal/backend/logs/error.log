@@ -1,0 +1,171 @@
+[2026-08-09 12:39:09] [ERROR] MongoDB connection failed: querySrv ENOTFOUND _mongodb._tcp.CLUSTER.mongodb.net
+[2026-08-09 12:39:25] [ERROR] MongoDB connection failed: querySrv ENOTFOUND _mongodb._tcp.CLUSTER.mongodb.net
+[2026-08-09 12:52:21] [ERROR] MongoDB connection failed: bad auth : authentication failed
+[2026-08-09 12:55:38] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 12:55:49] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 12:58:50] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:30] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:31] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:32] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:32] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:33] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:33] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:33] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:00:34] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:02:32] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:03:43] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)
+[2026-08-09 13:06:58] [ERROR] 500 Error: CORS policy: origin http://localhost:5174 not allowed
+Error: CORS policy: origin http://localhost:5174 not allowed
+    at origin (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\server.js:37:14)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:219:13
+    at optionsCallback (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:199:9)
+    at corsMiddleware (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\cors\lib\index.js:204:7)
+    at Layer.handle [as handle_request] (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\layer.js:95:5)
+    at trim_prefix (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:328:13)
+    at C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:286:9
+    at Function.process_params (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\express\lib\router\index.js:280:10)
+    at internalNext (C:\Users\hp\OneDrive\Desktop\DILICART\ADMIN PORTAL\backend\node_modules\helmet\index.cjs:537:6)

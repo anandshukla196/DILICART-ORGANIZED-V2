@@ -1,0 +1,6 @@
+[2026-12-05 11:40:54] [INFO] MongoDB connected successfully
+[2026-12-05 11:40:54] [INFO] Server running on port 5000 in development mode
+[2026-12-05 11:40:54] [INFO] API Base: http://localhost:5000/api
+[2026-12-05 11:41:14] [HTTP] ::1 - - [05/Dec/2026:06:11:14 +0000] "GET /api HTTP/1.1" 404 50 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+[2026-12-05 11:41:14] [HTTP] ::1 - - [05/Dec/2026:06:11:14 +0000] "GET /favicon.ico HTTP/1.1" 404 58 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+[2026-12-05 11:41:47] [HTTP] ::1 - - [05/Dec/2026:06:11:47 +0000] "GET /api/health?utm_source=chatgpt.com HTTP/1.1" 200 135 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
