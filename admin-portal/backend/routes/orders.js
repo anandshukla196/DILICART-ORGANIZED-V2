@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const Order = require('../models/Order');
+const Order = require('../models/order');
 
 // GET all orders
 router.get('/', async (req, res, next) => {
