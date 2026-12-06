@@ -1,8 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const router = express.Router();
-
-const Product = require('../models/product');
+const Product = require('../models/Product');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
 
 // GET /api/product - Fetch all products
