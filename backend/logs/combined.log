@@ -4,3 +4,114 @@
 [2026-12-05 11:41:14] [HTTP] ::1 - - [05/Dec/2026:06:11:14 +0000] "GET /api HTTP/1.1" 404 50 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
 [2026-12-05 11:41:14] [HTTP] ::1 - - [05/Dec/2026:06:11:14 +0000] "GET /favicon.ico HTTP/1.1" 404 58 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
 [2026-12-05 11:41:47] [HTTP] ::1 - - [05/Dec/2026:06:11:47 +0000] "GET /api/health?utm_source=chatgpt.com HTTP/1.1" 200 135 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+[2026-12-05 23:41:29] [INFO] MongoDB connected successfully
+[2026-12-05 23:41:29] [INFO] Server running on port 5000 in development mode
+[2026-12-05 23:41:29] [INFO] API Base: http://localhost:5000/api
+[2026-12-05 23:41:51] [HTTP] ::1 - - [05/Dec/2026:18:11:51 +0000] "GET /api HTTP/1.1" 404 50 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-05 23:41:51] [HTTP] ::1 - - [05/Dec/2026:18:11:51 +0000] "GET /favicon.ico HTTP/1.1" 404 58 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 10:35:56] [INFO] MongoDB connected successfully
+[2026-12-06 10:35:56] [INFO] Server running on port 5000 in development mode
+[2026-12-06 10:35:56] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 10:36:16] [HTTP] ::1 - - [06/Dec/2026:05:06:16 +0000] "GET /api HTTP/1.1" 404 50 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 10:36:16] [HTTP] ::1 - - [06/Dec/2026:05:06:16 +0000] "GET /favicon.ico HTTP/1.1" 404 58 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:13:36] [INFO] MongoDB connected successfully
+[2026-12-06 11:13:36] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:13:36] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:14:14] [INFO] MongoDB connected successfully
+[2026-12-06 11:14:14] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:14:14] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:14:28] [INFO] MongoDB connected successfully
+[2026-12-06 11:14:28] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:14:28] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:29:10] [INFO] MongoDB connected successfully
+[2026-12-06 11:29:10] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:29:10] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:29:28] [HTTP] ::1 - - [06/Dec/2026:05:59:28 +0000] "GET /api/product HTTP/1.1" 200 1838 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:29:28] [HTTP] ::1 - - [06/Dec/2026:05:59:28 +0000] "GET /favicon.ico HTTP/1.1" 404 58 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:37:48] [INFO] MongoDB connected successfully
+[2026-12-06 11:37:48] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:37:48] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:38:03] [HTTP] ::1 - - [06/Dec/2026:06:08:03 +0000] "GET /api/orders HTTP/1.1" 404 57 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:38:13] [HTTP] ::1 - - [06/Dec/2026:06:08:13 +0000] "GET /api/order HTTP/1.1" 404 56 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:39:37] [HTTP] ::1 - - [06/Dec/2026:06:09:37 +0000] "GET /api/order HTTP/1.1" 404 56 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:39:38] [HTTP] ::1 - - [06/Dec/2026:06:09:38 +0000] "GET /api/order HTTP/1.1" 404 56 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:39:39] [HTTP] ::1 - - [06/Dec/2026:06:09:39 +0000] "GET /api/order HTTP/1.1" 404 56 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:39:40] [HTTP] ::1 - - [06/Dec/2026:06:09:40 +0000] "GET /api/order HTTP/1.1" 404 56 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:46:47] [INFO] MongoDB connected successfully
+[2026-12-06 11:46:47] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:46:47] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:47:01] [HTTP] ::1 - - [06/Dec/2026:06:17:01 +0000] "GET /api/order HTTP/1.1" 404 56 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:48:22] [INFO] MongoDB connected successfully
+[2026-12-06 11:48:22] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:48:22] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:48:29] [HTTP] ::1 - - [06/Dec/2026:06:18:29 +0000] "GET /api/orders HTTP/1.1" 404 57 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:52:46] [INFO] MongoDB connected successfully
+[2026-12-06 11:52:46] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:52:46] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 11:53:26] [HTTP] ::1 - - [06/Dec/2026:06:23:26 +0000] "GET /api/orders HTTP/1.1" 404 57 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:55:00] [HTTP] ::1 - - [06/Dec/2026:06:25:00 +0000] "GET /api/orders-test HTTP/1.1" 404 62 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 11:55:56] [INFO] MongoDB connected successfully
+[2026-12-06 11:55:56] [INFO] Server running on port 5000 in development mode
+[2026-12-06 11:55:56] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:00:16] [INFO] MongoDB connected successfully
+[2026-12-06 21:00:16] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:00:16] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:00:39] [HTTP] ::1 - - [06/Dec/2026:15:30:39 +0000] "GET /api/orders HTTP/1.1" 200 69 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 21:00:40] [HTTP] ::1 - - [06/Dec/2026:15:30:40 +0000] "GET /favicon.ico HTTP/1.1" 404 58 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 21:01:20] [HTTP] ::1 - - [06/Dec/2026:15:31:20 +0000] "GET /api/health HTTP/1.1" 200 135 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 21:20:38] [INFO] MongoDB connected successfully
+[2026-12-06 21:20:38] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:20:38] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:20:58] [HTTP] ::1 - - [06/Dec/2026:15:50:58 +0000] "GET /api/auth/register HTTP/1.1" 404 64 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 21:23:56] [INFO] MongoDB connected successfully
+[2026-12-06 21:23:56] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:23:56] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:24:26] [HTTP] ::1 - - [06/Dec/2026:15:54:26 +0000] "GET /api/auth/register HTTP/1.1" 404 64 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 21:24:31] [HTTP] ::1 - - [06/Dec/2026:15:54:31 +0000] "GET /api/auth/register HTTP/1.1" 404 64 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+[2026-12-06 21:26:32] [INFO] MongoDB connected successfully
+[2026-12-06 21:26:32] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:26:32] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:26:43] [HTTP] ::1 - - [06/Dec/2026:15:56:43 +0000] "POST /api/auth/register HTTP/1.1" 404 64 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 21:27:09] [HTTP] ::1 - - [06/Dec/2026:15:57:09 +0000] "POST /api/auth/register HTTP/1.1" 404 64 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 21:30:56] [INFO] MongoDB connected successfully
+[2026-12-06 21:30:56] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:30:56] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:30:57] [INFO] MongoDB connected successfully
+[2026-12-06 21:30:57] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:30:57] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:31:01] [INFO] MongoDB connected successfully
+[2026-12-06 21:31:01] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:31:01] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:31:45] [INFO] MongoDB connected successfully
+[2026-12-06 21:31:45] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:31:45] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:31:55] [ERROR] 500 Error: secretOrPrivateKey must have a value
+Error: secretOrPrivateKey must have a value
+    at module.exports [as sign] (C:\Users\hp\OneDrive\Desktop\DILICART\DILICART-ORGANIZED-V2\backend\node_modules\jsonwebtoken\sign.js:111:20)
+    at signAccessToken (C:\Users\hp\OneDrive\Desktop\DILICART\DILICART-ORGANIZED-V2\backend\controllers\authController.js:12:14)
+    at exports.register (C:\Users\hp\OneDrive\Desktop\DILICART\DILICART-ORGANIZED-V2\backend\controllers\authController.js:160:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[2026-12-06 21:31:55] [HTTP] ::1 - - [06/Dec/2026:16:01:55 +0000] "POST /api/auth/register HTTP/1.1" 500 638 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 21:36:17] [INFO] MongoDB connected successfully
+[2026-12-06 21:36:17] [INFO] Server running on port 5000 in development mode
+[2026-12-06 21:36:17] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 21:37:34] [INFO] User logged in: testcustomer@example.com (customer)
+[2026-12-06 21:37:34] [HTTP] ::1 - - [06/Dec/2026:16:07:34 +0000] "POST /api/auth/login HTTP/1.1" 200 582 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:04:48] [INFO] MongoDB connected successfully
+[2026-12-06 22:04:48] [INFO] Server running on port 5000 in development mode
+[2026-12-06 22:04:48] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 22:05:33] [HTTP] ::1 - - [06/Dec/2026:16:35:33 +0000] "GET /api/health HTTP/1.1" 200 135 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:05:47] [HTTP] ::1 - - [06/Dec/2026:16:35:47 +0000] "GET /api/product HTTP/1.1" 200 1838 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:05:54] [HTTP] ::1 - - [06/Dec/2026:16:35:54 +0000] "GET /api/orders HTTP/1.1" 401 69 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:06:32] [INFO] User logged in: testcustomer@example.com (customer)
+[2026-12-06 22:06:32] [HTTP] ::1 - - [06/Dec/2026:16:36:32 +0000] "POST /api/auth/login HTTP/1.1" 200 595 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:06:34] [HTTP] ::1 - - [06/Dec/2026:16:36:34 +0000] "GET /api/orders HTTP/1.1" 200 36 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:07:05] [HTTP] ::1 - - [06/Dec/2026:16:37:05 +0000] "GET /api/product HTTP/1.1" 200 1838 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:13:48] [INFO] MongoDB connected successfully
+[2026-12-06 22:13:48] [INFO] Server running on port 5000 in development mode
+[2026-12-06 22:13:48] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 22:17:19] [INFO] MongoDB connected successfully
+[2026-12-06 22:17:19] [INFO] Server running on port 5000 in development mode
+[2026-12-06 22:17:19] [INFO] API Base: http://localhost:5000/api
+[2026-12-06 22:17:31] [HTTP] ::1 - - [06/Dec/2026:16:47:31 +0000] "GET /api/health HTTP/1.1" 200 135 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"
+[2026-12-06 22:17:37] [HTTP] ::1 - - [06/Dec/2026:16:47:37 +0000] "GET /api/product HTTP/1.1" 200 1838 "-" "Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818"

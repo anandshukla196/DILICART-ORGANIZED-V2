@@ -1,0 +1,6 @@
+[2026-12-06 21:31:55] [ERROR] 500 Error: secretOrPrivateKey must have a value
+Error: secretOrPrivateKey must have a value
+    at module.exports [as sign] (C:\Users\hp\OneDrive\Desktop\DILICART\DILICART-ORGANIZED-V2\backend\node_modules\jsonwebtoken\sign.js:111:20)
+    at signAccessToken (C:\Users\hp\OneDrive\Desktop\DILICART\DILICART-ORGANIZED-V2\backend\controllers\authController.js:12:14)
+    at exports.register (C:\Users\hp\OneDrive\Desktop\DILICART\DILICART-ORGANIZED-V2\backend\controllers\authController.js:160:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)

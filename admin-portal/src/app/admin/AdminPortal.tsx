@@ -177,16 +177,16 @@ function EmployeeForm({
 // ─── Admin Dashboard ─────────────────────────────────────────────────────────
 
 function DashboardSection({ employees, onNavigate }: { employees: Employee[]; onNavigate: (s: AdminSection) => void }) {
-  const [products, setProducts] = useState<unknown[]>([]);
+  const [product, setproduct] = useState<unknown[]>([]);
   const [orders, setOrders] = useState<unknown[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     Promise.all([
-      fetch(`${API_BASE}/products`).then((r) => r.json()).catch(() => []),
+      fetch(`${API_BASE}/product`).then((r) => r.json()).catch(() => []),
       fetch(`${API_BASE}/orders`).then((r) => r.json()).catch(() => []),
     ]).then(([p, o]) => {
-      setProducts(Array.isArray(p) ? p : p?.products ?? p?.data ?? []);
+      setproduct(Array.isArray(p) ? p : p?.product ?? p?.data ?? []);
       setOrders(Array.isArray(o) ? o : o?.orders ?? o?.data ?? []);
       setLoading(false);
     });
@@ -203,7 +203,7 @@ function DashboardSection({ employees, onNavigate }: { employees: Employee[]; on
         <StatCard title="Total Employees" value={String(employees.length)} sub="All registered staff" icon={Users} color="bg-emerald-600" trend={{ value: '+2 this month', up: true }} />
         <StatCard title="Active Employees" value={String(activeCount)} sub="Currently working" icon={CheckCircle} color="bg-emerald-500" />
         <StatCard title="Inactive" value={String(inactiveCount)} sub="Deactivated accounts" icon={XCircle} color="bg-slate-500" />
-        <StatCard title="Products" value={loading ? '…' : String(products.length || 0)} sub="In catalogue" icon={Package} color="bg-amber-500" trend={{ value: '+8 this week', up: true }} />
+        <StatCard title="product" value={loading ? '…' : String(product.length || 0)} sub="In catalogue" icon={Package} color="bg-amber-500" trend={{ value: '+8 this week', up: true }} />
         <StatCard title="Orders" value={loading ? '…' : String(orders.length || 0)} sub="Total orders" icon={ShoppingCart} color="bg-blue-500" trend={{ value: '+14 today', up: true }} />
         <StatCard title="Annual Revenue" value={`₱${(totalRevenue / 1000000).toFixed(2)}M`} sub="FY 2023" icon={DollarSign} color="bg-purple-500" trend={{ value: '+18% YoY', up: true }} />
       </div>
@@ -666,41 +666,41 @@ function EmployeeActivitySection() {
   );
 }
 
-// ─── Products Section ─────────────────────────────────────────────────────────
+// ─── product Section ─────────────────────────────────────────────────────────
 
-function ProductsSection() {
-  const [products, setProducts] = useState<any[]>([]);
+function productSection() {
+  const [product, setproduct] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
-    fetch(`${API_BASE}/products`)
+    fetch(`${API_BASE}/product`)
       .then((r) => r.json())
       .then((data) => {
-        const list = Array.isArray(data) ? data : data?.products ?? data?.data ?? [];
-        setProducts(list);
+        const list = Array.isArray(data) ? data : data?.product ?? data?.data ?? [];
+        setproduct(list);
         setLoading(false);
       })
-      .catch(() => { setError('Failed to load products from API.'); setLoading(false); });
+      .catch(() => { setError('Failed to load product from API.'); setLoading(false); });
   }, []);
 
-  const filtered = products.filter((p) => (p.name || '').toLowerCase().includes(search.toLowerCase()));
+  const filtered = product.filter((p) => (p.name || '').toLowerCase().includes(search.toLowerCase()));
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Products</h2>
+          <h2 className="text-xl font-bold text-slate-900">product</h2>
           <p className="text-sm text-slate-500 mt-0.5">Live data from DiliCart API</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="relative">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products…"
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search product…"
               className="pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-56" />
           </div>
-          <button onClick={() => { setLoading(true); fetch(`${API_BASE}/products`).then(r => r.json()).then(d => { setProducts(Array.isArray(d) ? d : d?.products ?? d?.data ?? []); setLoading(false); }).catch(() => setLoading(false)); }}
+          <button onClick={() => { setLoading(true); fetch(`${API_BASE}/product`).then(r => r.json()).then(d => { setproduct(Array.isArray(d) ? d : d?.product ?? d?.data ?? []); setLoading(false); }).catch(() => setLoading(false)); }}
             className="w-9 h-9 flex items-center justify-center bg-white border border-slate-200 rounded-xl text-slate-400 hover:text-emerald-600 hover:border-emerald-300 transition-colors">
             <RefreshCw size={15} />
           </button>
@@ -710,13 +710,13 @@ function ProductsSection() {
         {loading ? (
           <div className="py-20 text-center">
             <div className="w-8 h-8 border-2 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-slate-400 text-sm">Loading products from API…</p>
+            <p className="text-slate-400 text-sm">Loading product from API…</p>
           </div>
         ) : error ? (
           <div className="py-16 text-center">
             <AlertTriangle size={32} className="text-amber-400 mx-auto mb-3" />
             <p className="text-slate-600 text-sm">{error}</p>
-            <p className="text-slate-400 text-xs mt-1">API: {API_BASE}/products</p>
+            <p className="text-slate-400 text-xs mt-1">API: {API_BASE}/product</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -732,7 +732,7 @@ function ProductsSection() {
               </thead>
               <tbody className="divide-y divide-slate-50">
                 {filtered.length === 0 ? (
-                  <tr><td colSpan={5} className="py-12 text-center text-slate-400">No products found</td></tr>
+                  <tr><td colSpan={5} className="py-12 text-center text-slate-400">No product found</td></tr>
                 ) : filtered.map((p, i) => (
                   <tr key={p._id || i} className="hover:bg-slate-50/80 transition-colors">
                     <td className="px-5 py-3.5">
@@ -1129,7 +1129,7 @@ const NAV_ITEMS: { id: AdminSection; label: string; icon: React.ElementType; gro
   { id: 'employees', label: 'Employees', icon: Users, group: 'Team' },
   { id: 'add-employee', label: 'Add Employee', icon: UserPlus, group: 'Team' },
   { id: 'employee-activity', label: 'Employee Activity', icon: Activity, group: 'Team' },
-  { id: 'products', label: 'Products', icon: Package, group: 'Commerce' },
+  { id: 'product', label: 'product', icon: Package, group: 'Commerce' },
   { id: 'orders', label: 'Orders', icon: ShoppingCart, group: 'Commerce' },
   { id: 'transactions', label: 'Transactions', icon: CreditCard, group: 'Commerce' },
   { id: 'revenue', label: 'Revenue', icon: TrendingUp, group: 'Commerce' },
@@ -1161,7 +1161,7 @@ export default function AdminPortal({ user, onLogout }: AdminPortalProps) {
 
   const sectionTitle: Record<AdminSection, string> = {
     dashboard: 'Dashboard', employees: 'Employees', 'add-employee': 'Add Employee',
-    'employee-activity': 'Employee Activity', products: 'Products', orders: 'Orders',
+    'employee-activity': 'Employee Activity', product: 'product', orders: 'Orders',
     transactions: 'Transactions', revenue: 'Revenue Analytics', settings: 'Settings',
   };
 
@@ -1171,7 +1171,7 @@ export default function AdminPortal({ user, onLogout }: AdminPortalProps) {
       case 'employees': return <EmployeesSection employees={employees} onUpdate={setEmployees} />;
       case 'add-employee': return <AddEmployeePage employees={employees} onUpdate={setEmployees} onDone={() => navigate('employees')} />;
       case 'employee-activity': return <EmployeeActivitySection />;
-      case 'products': return <ProductsSection />;
+      case 'product': return <productSection />;
       case 'orders': return <OrdersSection />;
       case 'transactions': return <TransactionsSection />;
       case 'revenue': return <RevenueSection />;

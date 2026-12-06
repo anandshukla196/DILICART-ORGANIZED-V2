@@ -23,6 +23,12 @@ const userSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
+    address: {
+  type: String,
+  trim: true,
+  default: '',
+  maxlength: [300, 'Address cannot exceed 300 characters'],
+},
     employeeId: {
       type: String,
       unique: true,
@@ -35,12 +41,12 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Password is required'],
       select: false,
     },
-    role: {
-      type: String,
-      enum: ['admin', 'employee'],
-      default: 'employee',
-      required: true,
-    },
+  role: {
+  type: String,
+  enum: ['admin', 'employee', 'customer'],
+  default: 'employee',
+  required: true,
+},
     department: {
       type: String,
       trim: true,
@@ -85,8 +91,7 @@ const userSchema = new mongoose.Schema(
 );
 
 // ── Indexes ───────────────────────────────────────────────────────────────────
-userSchema.index({ email: 1 });
-userSchema.index({ employeeId: 1 });
+
 userSchema.index({ role: 1, status: 1 });
 
 // ── Pre-save: hash password ───────────────────────────────────────────────────
@@ -109,6 +114,7 @@ userSchema.methods.toSafeObject = function () {
     name: this.name,
     email: this.email,
     phone: this.phone,
+    address: this.address,
     employeeId: this.employeeId,
     role: this.role,
     department: this.department,

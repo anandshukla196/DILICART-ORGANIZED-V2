@@ -7,7 +7,7 @@ const SellProduct = ({ onProductAdded }) => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('https://felicity-dilicart.onrender.com/products', item);
+            await axios.post('https://felicity-dilicart.onrender.com/product', item);
             alert("Product listed successfully!");
             setItem({ name: '', price: '', image: '' });
             onProductAdded(); // Refresh the list

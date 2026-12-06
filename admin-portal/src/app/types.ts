@@ -78,7 +78,7 @@ export type AdminSection =
   | 'employees'
   | 'add-employee'
   | 'employee-activity'
-  | 'products'
+  | 'product'
   | 'orders'
   | 'transactions'
   | 'revenue'

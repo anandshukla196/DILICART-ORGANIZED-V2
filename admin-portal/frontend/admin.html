@@ -69,7 +69,7 @@ Admin Control Center
 
 <div class="text-emerald-600 text-[10px] font-bold uppercase tracking-widest px-3 mt-4 mb-1">Commerce</div>
 
-<div class="sidebar-item" data-section="products">📦 Products</div>
+<div class="sidebar-item" data-section="product">📦 product</div>
 <div class="sidebar-item" data-section="orders">🛒 Orders</div>
 <div class="sidebar-item" data-section="transactions">💳 Transactions</div>
 <div class="sidebar-item" data-section="revenue">📈 Revenue</div>
@@ -329,17 +329,17 @@ Cancel
 </div>
 
 
-<!-- PRODUCTS -->
-<div id="section-products" class="section space-y-5">
+<!-- product -->
+<div id="section-product" class="section space-y-5">
 
 <div>
-<h2 class="text-xl font-bold">Products</h2>
+<h2 class="text-xl font-bold">product</h2>
 <p class="text-sm text-slate-500">Live data from DiliCart API</p>
 </div>
 
 <div class="card overflow-hidden">
-<div id="products-container" class="p-6 text-center text-slate-400">
-Loading products...
+<div id="product-container" class="p-6 text-center text-slate-400">
+Loading product...
 </div>
 </div>
 
@@ -520,7 +520,7 @@ dashboard:'Dashboard',
 employees:'Employees',
 'add-employee':'Add Employee',
 activity:'Employee Activity',
-products:'Products',
+product:'product',
 orders:'Orders',
 transactions:'Transactions',
 revenue:'Revenue Analytics',
@@ -550,7 +550,7 @@ nav.classList.add('active');
 document.getElementById('page-title').textContent=
 titles[id]||id;
 
-if(id==='products')loadProducts();
+if(id==='product')loadproduct();
 if(id==='orders')loadOrders();
 if(id==='transactions')loadTransactions();
 if(id==='activity')loadActivity();
@@ -612,23 +612,23 @@ const MONTHS=[
 
 async function loadDashboard(){
 
-let products=[];
+let product=[];
 let orders=[];
 
 try{
 
-const data=await apiGet('/products');
+const data=await apiGet('/product');
 
-products=
+product=
 Array.isArray(data)
 ?data
-:data?.products||
+:data?.product||
 data?.data||
 [];
 
 }catch(error){
 
-console.error('Products:',error);
+console.error('product:',error);
 
 }
 
@@ -703,8 +703,8 @@ e=>e.status==='inactive'
 icon:'⏸️'
 },
 {
-label:'Products',
-value:products.length,
+label:'product',
+value:product.length,
 icon:'📦'
 },
 {
@@ -1043,34 +1043,34 @@ document.getElementById(
 
 
 /* =========================================================
-   PRODUCTS
+   product
 ========================================================= */
 
-async function loadProducts(){
+async function loadproduct(){
 
 const container=
 document.getElementById(
-'products-container'
+'product-container'
 );
 
 container.innerHTML=
-'<p class="text-slate-400">Loading products...</p>';
+'<p class="text-slate-400">Loading product...</p>';
 
 try{
 
-const d=await apiGet('/products');
+const d=await apiGet('/product');
 
 const list=
 Array.isArray(d)
 ?d
-:d?.products||
+:d?.product||
 d?.data||
 [];
 
 if(!list.length){
 
 container.innerHTML=
-'<p class="text-slate-400 p-6">No products found</p>';
+'<p class="text-slate-400 p-6">No product found</p>';
 
 return;
 
@@ -1132,14 +1132,14 @@ ${p.stock??p.quantity??'—'}
 
 }catch(error){
 
-console.error('Products error:',error);
+console.error('product error:',error);
 
 container.innerHTML=`
 
 <div class="p-6 text-center">
 
 <div class="text-red-500 font-semibold">
-Failed to load products
+Failed to load product
 </div>
 
 <div class="text-xs text-slate-400 mt-2">
