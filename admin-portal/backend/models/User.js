@@ -35,12 +35,12 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Password is required'],
       select: false,
     },
-    role: {
-      type: String,
-      enum: ['admin', 'employee'],
-      default: 'employee',
-      required: true,
-    },
+  role: {
+  type: String,
+  enum: ['admin', 'employee', 'customer'],
+  default: 'employee',
+  required: true,
+},
     department: {
       type: String,
       trim: true,

@@ -60,7 +60,70 @@ function clearCookies(res) {
     path: '/api/auth/refresh',
   });
 }
+// ── POST /api/auth/register ─────────────────────────────
 
+exports.register = async (req, res, next) => {
+  try {
+    const { name, email, password, phone } = req.body;
+
+    const normalizedEmail = email.toLowerCase().trim();
+
+    // Check existing user
+    const existingUser = await User.findOne({
+      email: normalizedEmail,
+    });
+
+    if (existingUser) {
+      throw new AppError(
+        'Email is already registered.',
+        409
+      );
+    }
+
+    // Create customer
+    const user = await User.create({
+      name,
+      email: normalizedEmail,
+      passwordHash: password,
+      phone: phone || '',
+      role: 'customer',
+    });
+
+    // Generate tokens
+    const accessToken = signAccessToken(user._id);
+    const refreshToken = signRefreshToken(user._id);
+
+    user.refreshToken = refreshToken;
+
+    await user.save({
+      validateBeforeSave: false,
+    });
+
+    // Set authentication cookies
+    setCookies(res, accessToken, refreshToken);
+
+    logger.info(`Customer registered: ${user.email}`);
+
+    return res.status(201).json({
+      success: true,
+      message: 'Registration successful.',
+      data: {
+        user: user.toSafeObject(),
+        accessToken,
+        role: user.role,
+      },
+    });
+
+  } catch (error) {
+    if (error.code === 11000) {
+      return next(
+        new AppError('Email is already registered.', 409)
+      );
+    }
+
+    next(error);
+  }
+};
 // ── POST /api/auth/login ──────────────────────────────────────
 
 exports.login = async (req, res, next) => {
